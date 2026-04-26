@@ -1,20 +1,23 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 
+
 const apps = [
   {
-    to: '/docflow',
+    href: 'https://logyxx.github.io/docflow',
     name: 'DocFlow',
     desc: 'Document Intelligence Pipeline',
     tag: 'Live',
     icon: '⬡',
+    external: true,
   },
   {
-    to: '/newsiq',
+    href: '/newsiq',
     name: 'NewsIQ',
     desc: 'Real-Time Market Intelligence',
     tag: 'Soon',
     icon: '◈',
+    external: false,
   },
 ]
 
@@ -47,7 +50,7 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  const isAppActive = apps.some(a => location.pathname === a.to)
+  const isAppActive = apps.some(a => !a.external && location.pathname === a.href)
 
   return (
     <nav
@@ -107,8 +110,12 @@ export default function Navbar() {
               <div className="absolute top-full right-0 mt-2 w-64 rounded-xl border border-forest-border bg-bg-card shadow-2xl overflow-hidden animate-fade-up">
                 {apps.map(app => (
                   <button
-                    key={app.to}
-                    onClick={() => { navigate(app.to); setAppsOpen(false) }}
+                    key={app.href}
+                    onClick={() => {
+                      if (app.external) window.open(app.href, '_blank', 'noopener,noreferrer')
+                      else navigate(app.href)
+                      setAppsOpen(false)
+                    }}
                     className="w-full flex items-center gap-3 px-4 py-3 hover:bg-bg-hover transition-colors text-left group"
                   >
                     <span className="text-xl text-forest-accent opacity-70">{app.icon}</span>
@@ -179,10 +186,23 @@ export default function Navbar() {
           <div className="px-4 pt-2 pb-1">
             <p className="text-xs text-ink-muted font-mono uppercase tracking-wider">Applications</p>
           </div>
-          {apps.map(app => (
+          {apps.map(app => app.external ? (
+            <a
+              key={app.href}
+              href={app.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 px-4 py-3 rounded-md text-sm transition-all text-ink-secondary hover:text-ink-primary"
+            >
+              <span className="text-forest-accent">{app.icon}</span>
+              <span>{app.name}</span>
+              <span className="ml-auto text-xs px-1.5 py-0.5 rounded font-mono bg-forest-accent/20 text-forest-accent">{app.tag}</span>
+            </a>
+          ) : (
             <NavLink
-              key={app.to}
-              to={app.to}
+              key={app.href}
+              to={app.href}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-4 py-3 rounded-md text-sm transition-all ${
                   isActive ? 'text-ink-primary bg-forest-muted/40' : 'text-ink-secondary hover:text-ink-primary'
@@ -191,9 +211,7 @@ export default function Navbar() {
             >
               <span className="text-forest-accent">{app.icon}</span>
               <span>{app.name}</span>
-              <span className={`ml-auto text-xs px-1.5 py-0.5 rounded font-mono ${
-                app.tag === 'Live' ? 'bg-forest-accent/20 text-forest-accent' : 'text-ink-muted'
-              }`}>{app.tag}</span>
+              <span className="ml-auto text-xs px-1.5 py-0.5 rounded font-mono text-ink-muted">{app.tag}</span>
             </NavLink>
           ))}
           <a

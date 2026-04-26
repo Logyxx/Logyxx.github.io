@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 
 const projects = [
   {
-    to: '/docflow',
+    href: 'https://logyxx.github.io/docflow',
+    external: true,
     tag: 'Live',
     name: 'DocFlow',
     tagline: 'Enterprise Document Intelligence',
@@ -14,7 +15,8 @@ const projects = [
     border: 'border-forest-accent/40',
   },
   {
-    to: '/newsiq',
+    href: '/newsiq',
+    external: false,
     tag: 'Coming Soon',
     name: 'NewsIQ',
     tagline: 'Real-Time Market Intelligence',
@@ -60,12 +62,14 @@ export default function Home() {
           </p>
 
           <div className="flex flex-wrap gap-4" style={{ opacity: 0, animation: 'fadeUp 0.6s ease-out 0.35s forwards' }}>
-            <Link
-              to="/docflow"
+            <a
+              href="https://logyxx.github.io/docflow"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-6 py-3 bg-forest-accent hover:bg-forest-accent-hover text-white font-semibold rounded-lg transition-all duration-200 text-sm"
             >
               Try DocFlow →
-            </Link>
+            </a>
             <a
               href="https://github.com/Logyxx"
               target="_blank"
@@ -105,10 +109,12 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
-            {projects.map((p) => (
-              <Link
-                key={p.to}
-                to={p.to}
+            {projects.map((p) => p.external ? (
+              <a
+                key={p.href}
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group relative p-6 rounded-xl border border-forest-border bg-bg-card hover:border-forest-accent/60 hover:bg-bg-hover transition-all duration-300 flex flex-col"
               >
                 {/* Gradient top */}
@@ -140,6 +146,35 @@ export default function Home() {
                 </div>
 
                 {/* Arrow */}
+                <div className="mt-6 text-sm text-forest-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  Open →
+                </div>
+              </a>
+            ) : (
+              <Link
+                key={p.href}
+                to={p.href}
+                className="group relative p-6 rounded-xl border border-forest-border bg-bg-card hover:border-forest-accent/60 hover:bg-bg-hover transition-all duration-300 flex flex-col"
+              >
+                <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${p.color} rounded-t-xl`} />
+                <div className="flex items-start justify-between mb-4">
+                  <div className="text-2xl text-forest-accent opacity-60">{p.icon}</div>
+                  <span className={`text-xs px-2 py-1 rounded-full border font-mono ${
+                    p.tag === 'Live'
+                      ? 'border-forest-accent/50 text-forest-accent bg-forest-accent/10'
+                      : 'border-forest-border text-ink-muted'
+                  }`}>
+                    {p.tag}
+                  </span>
+                </div>
+                <h3 className="text-xl font-bold text-ink-primary mb-1">{p.name}</h3>
+                <p className="text-xs text-ink-muted font-mono mb-3">{p.tagline}</p>
+                <p className="text-sm text-ink-secondary leading-relaxed flex-1">{p.description}</p>
+                <div className="flex flex-wrap gap-2 mt-6">
+                  {p.stack.map((s) => (
+                    <span key={s} className="text-xs px-2 py-1 rounded border border-forest-border text-ink-muted font-mono">{s}</span>
+                  ))}
+                </div>
                 <div className="mt-6 text-sm text-forest-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                   Open →
                 </div>
